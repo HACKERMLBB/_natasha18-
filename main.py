@@ -18,7 +18,7 @@ CHANNEL_ID = os.getenv('CHANNEL_ID')
 MIXDROP_API_KEY = os.getenv('MIXDROP_API_KEY')
 MIXDROP_EMAIL = os.getenv('MIXDROP_EMAIL')
 MIXDROP_FOLDER_ID = os.getenv('MIXDROP_FOLDER_ID')
-PORT = 10000
+PORT = int(os.getenv('PORT', 10000))
 
 LINKS = [ " "
 
