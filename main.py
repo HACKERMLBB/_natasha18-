@@ -20,7 +20,7 @@ MIXDROP_EMAIL = os.getenv('MIXDROP_EMAIL')
 MIXDROP_FOLDER_ID = os.getenv('MIXDROP_FOLDER_ID')
 PORT = int(os.getenv('PORT', 10000))
 
-LINKS = [ " "
+LINKS = [ "https://www.cam4.com/gelai20",
 
 ]
 WATCH_FILE = "watchlist.json"
