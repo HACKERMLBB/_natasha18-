@@ -21,6 +21,7 @@ MIXDROP_FOLDER_ID = os.getenv('MIXDROP_FOLDER_ID')
 PORT = int(os.getenv('PORT', 10000))
 
 LINKS = [ "https://www.cam4.com/gelai20",
+         
 
 ]
 WATCH_FILE = "watchlist.json"
@@ -143,7 +144,7 @@ async def split_and_send_telegram(bot, full_file, title, part_label):
 # ======================================================
 # FULL RECORD + PART 2 AUTO + PIN
 # RECORD ONLY WHEN LIVE
-# 1 HOUR = 1 PART -> MIXDROP (FOLDER) -> NEXT PART
+# 20 MIN = 1 PART -> MIXDROP (FOLDER) -> NEXT PART
 # ======================================================
 async def record_live(url, title, thumb_url=None):
     os.makedirs('downloads', exist_ok=True)
@@ -162,7 +163,7 @@ async def record_live(url, title, thumb_url=None):
     total_tg_parts = 0
     full_part_no = 0
 
-    # Loop for Part 2, Part 3 if live disconnects OR 1 hour finished
+    # Loop for Part 2, Part 3 if live disconnects OR 20 min finished
     while True:
         # Check if live still exists - only 1 time
         m3u8 = get_m3u8_link(url)
@@ -177,9 +178,9 @@ async def record_live(url, title, thumb_url=None):
             except: pass
 
         full_file = f"downloads/{safe_title}_{label.replace(' ','_')}.mp4"
-        cmd = ['ffmpeg', '-y', '-reconnect', '1', '-reconnect_streamed', '1', '-reconnect_delay_max', '3', '-i', m3u8, '-t', '3600', '-c', 'copy', '-bsf:a', 'aac_adtstoasc', full_file]
+        cmd = ['ffmpeg', '-y', '-reconnect', '1', '-reconnect_streamed', '1', '-reconnect_delay_max', '3', '-i', m3u8, '-t', '1200', '-c', 'copy', '-bsf:a', 'aac_adtstoasc', full_file]
         print(f"Recording {label}...")
-        try: subprocess.run(cmd, capture_output=True, timeout=3700)
+        try: subprocess.run(cmd, capture_output=True, timeout=1300)
         except: print(f"{label} Timeout")
 
         if not os.path.exists(full_file) or os.path.getsize(full_file) < 100000:
@@ -273,7 +274,7 @@ async def monitor_loop():
                     task.add_done_callback(lambda t, u=url: recording_tasks.pop(u, None))
         except Exception as e: print(f"Monitor Error: {e}")
         # Old 10s removed - now 300s = 5 minutes
-        await asyncio.sleep(30)
+        await asyncio.sleep(3)
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     msg = update.message
